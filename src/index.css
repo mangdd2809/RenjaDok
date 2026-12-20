@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-signature: "Great Vibes", cursive;
+  --color-navy: #1B365D;
+  --color-navy-hover: #142947;
+  --color-doc-header: #D6E3F0;
+  --color-doc-header-alt: #C6D9F1;
+  --color-doc-subheader: #EDF2F7;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6F7F9;
+    color: #0F172A;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* A4 Document Preview Styling */
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #FFFFFF;
+  color: #111827;
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  padding: 20mm 20mm 22mm 22mm;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  line-height: 1.35;
+}
+.doc-table th,
+.doc-table td {
+  border: 0.75px solid #475569;
+  padding: 5px 7px;
+  vertical-align: top;
+}
+.doc-table th {
+  background-color: #C6D9F1;
+  color: #0F172A;
+  font-weight: 700;
+  text-align: center;
+}
+.doc-table tr.doc-group-row td {
+  background-color: #DCE6F2;
+  font-weight: 700;
+  color: #0F172A;
+}
+.doc-table tr.doc-total-row td {
+  background-color: #F1F5F9;
+  font-weight: 700;
+}
+
+/* Clean print rules for A4 PDF output */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+    display: block !important;
+  }
+  .a4-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
