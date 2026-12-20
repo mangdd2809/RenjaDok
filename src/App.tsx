@@ -33,6 +33,8 @@ import { ArchiveView } from './components/ArchiveView';
 import { AiAdaptModal } from './components/AiAdaptModal';
 import { SourceGeneratorView } from './components/SourceGeneratorView';
 import { InfographicsView } from './components/InfographicsView';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 const STORAGE_KEY = 'renjadok_documents_v1';
 const ACTIVE_KEY = 'renjadok_active_id_v1';
@@ -78,7 +80,23 @@ export default function App() {
     }
     return loadInitialDocuments()[0].id;
   });
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('generate');
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(() => {
+    const valid: WorkspaceTab[] = [
+      'generate',
+      'infographics',
+      'preview',
+      'editor',
+      'signatures',
+      'archive',
+    ];
+    try {
+      const param = new URLSearchParams(window.location.search).get('tab') as WorkspaceTab | null;
+      if (param && valid.includes(param)) return param;
+    } catch {
+      // ignore
+    }
+    return 'generate';
+  });
   const [activeSection, setActiveSection] = useState<EditorSectionId>('cover');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
@@ -320,8 +338,12 @@ export default function App() {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action (Export dropdown) */}
-        <div ref={exportRef} className="relative shrink-0">
+        {/* Zone 3: Install PWA + Export dropdown */}
+        <div className="flex items-center gap-2 shrink-0">
+          <PWAInstallButton
+            onInstalled={() => notify('RenjaDok berhasil dipasang di perangkat Anda.')}
+          />
+          <div ref={exportRef} className="relative shrink-0">
           <button
             type="button"
             disabled={!!exporting}
@@ -372,8 +394,11 @@ export default function App() {
               </button>
             </div>
           )}
+          </div>
         </div>
       </header>
+
+      <OfflineIndicator />
 
       {/* Mobile Tab Bar */}
       <div className="no-print flex items-center border-b border-slate-200 bg-white px-2 md:hidden overflow-x-auto">
